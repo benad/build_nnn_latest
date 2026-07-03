@@ -2,6 +2,7 @@
 
 This repository contains scripts to automatically fetch and build the latest version of the `nnn` file manager from source, including support for cross-compiling to `arm64`.
 
+**Note:** The build and install scripts in this repository were specifically designed and tested for **Ubuntu 24**.
 ## Files
 
 - `build-nnn-latest.sh`: The main build script.
