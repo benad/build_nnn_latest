@@ -8,6 +8,24 @@ This repository contains scripts to automatically fetch and build the latest ver
 - `build-nnn-latest.sh`: The main build script.
 - `nnn-install-dependencies.sh`: Installs standard host (`amd64`) dependencies.
 - `nnn-install-dependencies-arm64.sh`: Installs cross-compilation dependencies for `arm64`.
+- `build-docker-amd64-static.sh`: Builds a static `amd64` binary using an `ubuntu:noble` Docker container.
+- `build-docker-arm64-static.sh`: Builds a static `arm64` binary using an `ubuntu:noble` Docker container.
+
+## Building with Docker (Recommended)
+
+To avoid installing build dependencies on your host system, you can use the provided Docker build scripts. These scripts spin up an `ubuntu:noble` container, install all necessary dependencies (including multiarch setup for `arm64`), perform a static build, and copy the results back to your host.
+
+To build for `amd64`:
+```bash
+./build-docker-amd64-static.sh ./out
+```
+
+To cross-compile for `arm64` (from an `amd64` host):
+```bash
+./build-docker-arm64-static.sh ./out
+```
+
+The statically linked binary and build logs will be placed in the `./out/` directory.
 
 ## Basic Usage (Host Architecture)
 
